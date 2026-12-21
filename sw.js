@@ -1,4 +1,4 @@
-const id='be849d25811b03b7',shell='p999-page-'+id,game='p999-test-'+id
+const id='6a38ca74ebad82d2',shell='p999-page-'+id,game='p999-test-'+id
 const page=['index.html','app.webmanifest','icone192.png','icone512.png']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(shell)
@@ -15,7 +15,16 @@ self.addEventListener('fetch',e=>{
  if(file.endsWith('.bin'))return
  e.respondWith((async()=>{
  if(page.includes(file))return (await caches.open(shell)).match(file)
- const res=await (await caches.open(game)).match(file)
+ // A versão anterior continua jogável até a cópia nova estar completa.
+ let active=await caches.open(game)
+ if(!await active.match('ready')){
+ for(const k of (await caches.keys()).reverse()){
+ if(!k.startsWith('p999-test-')||k===game)continue
+ const prev=await caches.open(k)
+ if(await prev.match('ready')&&await prev.match('jogo.html')){active=prev;break}
+ }
+ }
+ const res=await active.match(file)
  if(!res)return fetch(req)
 
  const range=req.headers.get('Range')
