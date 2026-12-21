@@ -1,4 +1,4 @@
-const id='e9c3b30e215d30f8',shell='p999-page-'+id,game='p999-test-'+id
+const id='4e0a25bbd0debb81',shell='p999-page-'+id,game='p999-test-'+id
 const page=['index.html','app.webmanifest','icone192.png','icone512.png']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(shell)
