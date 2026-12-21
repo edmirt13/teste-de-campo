@@ -1,0 +1,75 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Prédio 999 · Teste de campo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c2226"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icone192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff0d5;background:radial-gradient(ellipse at 20% 10%,#20474a,transparent 68%),#091e22;font:16px/1.45 system-ui;min-height:100dvh;display:grid;place-items:center}
+main{max-width:940px;width:100%;padding:clamp(18px,4vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+header{border-left:2px solid #d7b579;padding-left:6%}h1{font:normal clamp(34px,5vw,62px)/1.1 Georgia;margin:.35em 0}b,summary,a{color:#f5cb87}b{font-size:12px;letter-spacing:2px}em{color:#f5cb87;font:inherit}p{margin:10px 0;color:#d0ddd8}button,.start,textarea{padding:12px;border-radius:8px;border:1px solid #eacf9655;background:#16363a;color:inherit;display:block;text-align:center;width:100%;margin:9px auto;font:inherit;cursor:pointer}
+.start{background:#f4cf8e;color:#12282b;text-decoration:none;font-weight:700}#status{font-size:14px}details{margin-top:15px}summary{cursor:pointer;padding:5px 0}textarea{text-align:left}small{color:#bfd2cc} [hidden]{display:none}
+@media(max-width:630px){main{grid-template-columns:auto;padding:7vw}}
+</style></head><body><main><header><b>TESTE DE CAMPO　 /　 10</b><h1>Prédio <em>999</em></h1><strong>O desaparecimento</strong>
+<p>Uma menina sumiu do sétimo andar. Qual dos relatos resiste às imagens da noite?</p>
+<small>Um caso · Terror leve · Avaliação gratuita</small>
+<p id="status" role="status">Conferindo convite…</p></header>
+<section><a hidden class="start" href="jogo.html">Jogar agora</a><button id="install" hidden>Instalar no Android</button>
+<div id="help" hidden>Abra este link no Chrome, toque no menu ⋮ e escolha <strong>Adicionar à tela inicial</strong> e depois <strong>Instalar</strong>. Se aparecer apenas um atalho, abra por ele para jogar.</div>
+<small>Jogue com o aparelho deitado. Use um apelido. O progresso fica neste navegador e aparelho.</small>
+<details><summary>Como investigar</summary><p>Use os dois polegares. O círculo esquerdo move o detetive e o direito gira a câmera. Você também pode arrastar o cenário. Mire na porta e toque na ação dourada. Abra a Prancheta para consultar as dicas e comparar pistas. Deslize as abas para ver todas.</p><p>Você pode suavizar os sustos nas configurações. Para receber atualizações, abra com internet e feche todas as janelas do jogo antes de reabrir.</p></details>
+<details><summary>Enviar opinião</summary><p>Conte onde travou, o que mais gostou e qual aparelho usou. Não inclua dados pessoais. Compartilhe com quem enviou o convite.</p><textarea aria-label="Minha experiência" rows="4" maxlength="1600" placeholder="No elevador, quando tentei…"></textarea><button id="share">Compartilhar relato</button><small id="feedback"></small></details>
+<details><summary>Sobre o teste</summary><p>O jogo não envia partidas nem respostas automaticamente. Limpar os dados do site pode apagar o progresso. A instalação requer espaço livre e o cenário 3D requer WebGL 2.</p><a href="THIRD_PARTY_NOTICES.md">Créditos e licenças</a></details>
+</section></main><script>
+const $=id=>document.getElementById(id),statusBox=$('status')
+let promptInstall
+if(matchMedia('(display-mode: standalone)').matches)$('install').hidden=true
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstall=e})
+addEventListener('appinstalled',()=>{$('install').hidden=$('help').hidden=true})
+$('install').onclick=async()=>{if(promptInstall){await promptInstall.prompt();promptInstall=null}else $('help').hidden=false}
+$('share').onclick=async()=>{
+ const t=document.querySelector('textarea'),text='Prédio 999 · Teste móvel 10\n'+t.value.trim()
+ if(!t.value.trim())return t.focus()
+ try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('feedback').textContent='Copiado. Cole na mensagem para quem convidou você.'}}
+ catch(e){if(e.name!=='AbortError'){t.select();$('feedback').textContent='Copie o relato e envie para quem convidou você.'}}
+}
+const version='e9c3b30e215d30f8',nameCache='p999-test-'+version,assets=[["ABERTURA_PREDIO_999_V04.mp4",["a0-0.bin","a0-1.bin","a0-2.bin","a0-3.bin","a0-4.bin","a0-5.bin","a0-6.bin","a0-7.bin","a0-8.bin","a0-9.bin","a0-10.bin","a0-11.bin","a0-12.bin","a0-13.bin"]],["jogo.html",["a1-0.bin","a1-1.bin"]],["THIRD_PARTY_NOTICES.md",["a2-0.bin"]],["CFTV_04/arquivo.jpg",["a3-0.bin"]],["CFTV_04/familia.jpg",["a4-0.bin"]],["CFTV_04/pulso.jpg",["a5-0.bin"]],["CFTV_04/retrato.jpg",["a6-0.bin"]],["CFTV_04/vistoria.jpg",["a7-0.bin"]],["CFTV_10/chapa.mp4",["a8-0.bin"]],["CFTV_10/hall.mp4",["a9-0.bin"]],["CFTV_10/rua.mp4",["a10-0.bin"]],["CFTV_10/servico.mp4",["a11-0.bin"]]]
+let invite=location.hash.slice(1)
+if(invite)history.replaceState(null,'',location.pathname)
+async function unlock(){
+ const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+ await navigator.serviceWorker.ready
+ if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}))
+ const cache=await caches.open(nameCache)
+ const previous=(await caches.keys()).filter(k=>k.startsWith('p999-test-')&&k!==nameCache)
+ if(!(await cache.match('ready'))||!(await cache.match('jogo.html'))){
+ if(!/^[a-zA-Z0-9_-]{43}$/.test(invite)){
+ statusBox.textContent='Acesso por convite. Abra o link completo enviado pelo organizador para liberar este aparelho.'
+ return
+ }
+ const raw=Uint8Array.from(atob(invite.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+ let total=0
+ for(const [file,parts] of assets){
+ const mime={html:'text/html;charset=utf-8',jpg:'image/jpeg',mp4:'video/mp4',md:'text/plain;charset=utf-8'}[file.split('.').pop()]
+ const stream=new ReadableStream({
+ async pull(controller){
+ const part=parts.shift()
+ if(!part){controller.close();return}
+ const r=await fetch(part+'?v='+version,{cache:'no-store'})
+ if(!r.ok)throw Error('Download')
+ const data=new Uint8Array(await r.arrayBuffer())
+ const chunk=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),additionalData:new TextEncoder().encode(part)},key,data.subarray(12))
+ controller.enqueue(new Uint8Array(chunk))
+ total+=chunk.byteLength
+ statusBox.textContent='Preparando o jogo · '+Math.round(total/1e6)+' de 63 MB. Mantenha esta tela aberta.'
+ }})
+ await cache.put(file,new Response(stream,{headers:{'Content-Type':mime}}))
+ }
+ await cache.put('ready',new Response('OK'))
+ }
+ for(const k of previous)await caches.delete(k)
+ statusBox.textContent='✓ Pronto para jogar offline neste aparelho.'
+ document.querySelector('.start').hidden=false
+ $('install').hidden=matchMedia('(display-mode: standalone)').matches
+ if(registration.waiting)statusBox.textContent='Atualização disponível. Feche todas as janelas do jogo e abra o convite novamente.'
+}
+unlock().catch(()=>{statusBox.textContent='Não foi possível liberar o jogo. Confira o link, a conexão e o espaço livre. Abra o convite original no Chrome e tente novamente.'})
+
+</script></body></html>
