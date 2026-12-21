@@ -10,7 +10,7 @@ header{border-left:2px solid #d7b579;padding-left:6%}h1{font:normal clamp(34px,5
 <p>Uma menina sumiu do sétimo andar. Qual dos relatos resiste às imagens da noite?</p>
 <small>Um caso · Terror leve · Avaliação gratuita</small>
 <p id="status" role="status">Conferindo convite…</p></header>
-<section><a hidden class="start" href="jogo.html">Jogar agora</a><button id="install" hidden>Instalar no Android</button>
+<section><a hidden class="start" href="jogo.html">Jogar agora</a><button id="settingsLink" hidden>⚙ Configurações</button><button id="install" hidden>Instalar no Android</button>
 <div id="help" hidden>Abra este link no Chrome, toque no menu ⋮ e escolha <strong>Adicionar à tela inicial</strong> e depois <strong>Instalar</strong>. Se aparecer apenas um atalho, abra por ele para jogar.</div>
 <small>Jogue com o aparelho deitado. Use um apelido. O progresso fica neste navegador e aparelho.</small>
 <details><summary>Como investigar</summary><p>Use os dois polegares. O círculo esquerdo move o detetive e o direito gira a câmera. Você também pode arrastar o cenário. Mire na porta e toque na ação dourada. Abra a Prancheta para consultar as dicas e comparar pistas. Deslize as abas para ver todas.</p><p>Você pode suavizar os sustos nas configurações. Para receber atualizações, abra com internet e feche todas as janelas do jogo antes de reabrir.</p></details>
@@ -19,6 +19,7 @@ header{border-left:2px solid #d7b579;padding-left:6%}h1{font:normal clamp(34px,5
 </section></main><script>
 const $=id=>document.getElementById(id),statusBox=$('status')
 let promptInstall
+$('settingsLink').onclick=()=>location.href='jogo.html?config'
 if(matchMedia('(display-mode: standalone)').matches)$('install').hidden=true
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstall=e})
 addEventListener('appinstalled',()=>{$('install').hidden=$('help').hidden=true})
@@ -29,7 +30,7 @@ $('share').onclick=async()=>{
  try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('feedback').textContent='Copiado. Cole na mensagem para quem convidou você.'}}
  catch(e){if(e.name!=='AbortError'){t.select();$('feedback').textContent='Copie o relato e envie para quem convidou você.'}}
 }
-const version='4e0a25bbd0debb81',nameCache='p999-test-'+version,assets=[["ABERTURA_PREDIO_999_V04.mp4",["a0-0.bin","a0-1.bin","a0-2.bin","a0-3.bin","a0-4.bin","a0-5.bin","a0-6.bin","a0-7.bin","a0-8.bin","a0-9.bin","a0-10.bin","a0-11.bin","a0-12.bin","a0-13.bin"]],["jogo.html",["a1-0.bin","a1-1.bin"]],["THIRD_PARTY_NOTICES.md",["a2-0.bin"]],["CFTV_04/arquivo.jpg",["a3-0.bin"]],["CFTV_04/familia.jpg",["a4-0.bin"]],["CFTV_04/pulso.jpg",["a5-0.bin"]],["CFTV_04/retrato.jpg",["a6-0.bin"]],["CFTV_04/vistoria.jpg",["a7-0.bin"]],["CFTV_10/chapa.mp4",["a8-0.bin"]],["CFTV_10/hall.mp4",["a9-0.bin"]],["CFTV_10/rua.mp4",["a10-0.bin"]],["CFTV_10/servico.mp4",["a11-0.bin"]]]
+const version='be849d25811b03b7',nameCache='p999-test-'+version,assets=[["ABERTURA_PREDIO_999_V04.mp4",["a0-0.bin","a0-1.bin","a0-2.bin","a0-3.bin","a0-4.bin","a0-5.bin","a0-6.bin","a0-7.bin","a0-8.bin","a0-9.bin","a0-10.bin","a0-11.bin","a0-12.bin","a0-13.bin"]],["jogo.html",["a1-0.bin","a1-1.bin"]],["THIRD_PARTY_NOTICES.md",["a2-0.bin"]],["CFTV_04/arquivo.jpg",["a3-0.bin"]],["CFTV_04/familia.jpg",["a4-0.bin"]],["CFTV_04/pulso.jpg",["a5-0.bin"]],["CFTV_04/retrato.jpg",["a6-0.bin"]],["CFTV_04/vistoria.jpg",["a7-0.bin"]],["CFTV_10/chapa.mp4",["a8-0.bin"]],["CFTV_10/hall.mp4",["a9-0.bin"]],["CFTV_10/rua.mp4",["a10-0.bin"]],["CFTV_10/servico.mp4",["a11-0.bin"]]]
 let invite=location.hash.slice(1)
 if(invite)history.replaceState(null,'',location.pathname)
 async function unlock(){
@@ -67,6 +68,7 @@ async function unlock(){
  for(const k of previous)await caches.delete(k)
  statusBox.textContent='✓ Pronto para jogar offline neste aparelho.'
  document.querySelector('.start').hidden=false
+ $('settingsLink').hidden=false
  $('install').hidden=matchMedia('(display-mode: standalone)').matches
  if(registration.waiting)statusBox.textContent='Atualização disponível. Feche todas as janelas do jogo e abra o convite novamente.'
 }
